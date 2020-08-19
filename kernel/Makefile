@@ -16,7 +16,7 @@ ifeq ($(CONFIG_MACH_ASUS),y)
 obj-y +=   asusdebug.o
 endif
 
-obj-$(CONFIG_BPFILTER) += usermode_driver.o
+obj-$(CONFIG_USERMODE_DRIVER) += usermode_driver.o
 obj-$(CONFIG_MODULES) += kmod.o
 obj-$(CONFIG_MULTIUSER) += groups.o
 
