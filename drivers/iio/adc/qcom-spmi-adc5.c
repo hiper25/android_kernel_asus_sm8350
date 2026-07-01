@@ -1006,6 +1006,8 @@ static const struct adc5_channels adc7_chans_pmic[ADC5_MAX_CHANNEL] = {
 					SCALE_HW_CALIB_DEFAULT)
 	[ADC7_AMUX_THM3]	= ADC5_CHAN_TEMP("smb_temp", 0,
 					SCALE_HW_CALIB_PM7_SMB_TEMP)
+	[ADC7_AMUX_THM4]	= ADC5_CHAN_TEMP("amux_thm4", 0,
+					SCALE_HW_CALIB_DEFAULT)
 	[ADC7_CHG_TEMP]		= ADC5_CHAN_TEMP("chg_temp", 0,
 					SCALE_HW_CALIB_PM7_CHG_TEMP)
 	[ADC7_IIN_FB]		= ADC5_CHAN_CUR("iin_fb", 9,

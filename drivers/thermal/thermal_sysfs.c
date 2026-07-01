@@ -196,6 +196,18 @@ temp_show(struct device *dev, struct device_attribute *attr, char *buf)
 	if (!ret)
 		return sprintf(buf, "%d\n", temperature);
 
+#if defined(ASUS_SAKE_PROJECT)
+	if (!strcmp(tz->type, "virtual-therm"))
+		return sprintf(buf, "%d\n",
+			       smooth_virtual_therm(g_camera_therma - 2000));
+#endif
+
+#if defined(ASUS_VODKA_PROJECT)
+	if (!strcmp(tz->type, "virtual-therm"))
+		return sprintf(buf, "%d\n",
+			       smooth_virtual_therm(g_rear_cam_therm));
+#endif
+
 	if (ret == -EAGAIN)
 		return -ENODATA;
 

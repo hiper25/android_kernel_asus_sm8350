@@ -162,6 +162,9 @@ struct dp_panel {
 
 	s64 fec_overhead_fp;
 
+	char *asus_vendor;
+	u32 asus_proc_codes;
+
 	int (*init)(struct dp_panel *dp_panel, bool skip_op);
 	int (*deinit)(struct dp_panel *dp_panel, u32 flags);
 	int (*hw_cfg)(struct dp_panel *dp_panel, bool enable);

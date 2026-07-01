@@ -17,6 +17,10 @@
 #include <linux/qcom_scm.h>
 #include <soc/qcom/minidump.h>
 
+#ifdef CONFIG_MACH_ASUS
+#include <linux/asusdebug.h>
+#endif
+
 enum qcom_download_dest {
 	QCOM_DOWNLOAD_DEST_UNKNOWN = -1,
 	QCOM_DOWNLOAD_DEST_QPST = 0,
@@ -303,6 +307,11 @@ static int qcom_dload_reboot(struct notifier_block *this, unsigned long event,
 	char *cmd = ptr;
 	struct qcom_dload *poweroff = container_of(this, struct qcom_dload,
 						   reboot_nb);
+
+#ifdef CONFIG_MACH_ASUS
+	if (!poweroff->in_panic)
+		clean_printk_buffer_magic();
+#endif
 
 	poweroff->in_reboot = true;
 	set_download_mode(QCOM_DOWNLOAD_NODUMP);
